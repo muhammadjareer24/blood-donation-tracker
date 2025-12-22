@@ -1,0 +1,116 @@
+{% extends "base.html" %} {% block title %}Add Donor - Blood Donation Tracker{%
+endblock %} {% block content %}
+<div class="max-w-2xl mx-auto bg-white p-8 rounded-lg shadow-md">
+  <h1 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+    <i class="fas fa-user-plus text-red-600 mr-2"></i> Register New Donor
+  </h1>
+
+  <form
+    action="{{ url_for('add_donor') }}"
+    method="POST"
+    class="space-y-5"
+  >
+    <div>
+      <label class="block text-gray-700 font-medium mb-1 required"
+        >Full Name</label
+      >
+      <input
+        placeholder="e.g. Muhammad Jareer"
+        type="text"
+        name="full_name"
+        required
+        class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500"
+      />
+    </div>
+
+    <div>
+      <label class="block text-gray-700 font-medium mb-1 required">Email</label>
+      <input
+        type="email"
+        name="email"
+        placeholder="myemail.com"
+        required
+        class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500"
+      />
+    </div>
+
+    <div>
+      <label class="block text-gray-700 font-medium mb-1 required"
+        >Blood Group</label
+      >
+      <select
+        name="blood_group"
+        required
+        class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500"
+      >
+        <option value="">Select Blood Group</option>
+        <option>A+</option>
+        <option>A-</option>
+        <option>B+</option>
+        <option>B-</option>
+        <option>AB+</option>
+        <option>AB-</option>
+        <option>O+</option>
+        <option>O-</option>
+      </select>
+    </div>
+
+    <div>
+      <label class="block text-gray-700 font-medium mb-1 required">Phone</label>
+      <input
+        type="tel"
+        name="phone"
+        required
+        inputmode="tel"
+        pattern="^\+\d{1,3}[-\s]?\d{6,14}$"
+        class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500"
+        placeholder="+92 300 1234567"
+        maxlength="20"
+      />
+    </div>
+
+    <div>
+      <label class="block text-gray-700 font-medium mb-1 required"
+        >Date of Birth</label
+      >
+      <input
+        type="date"
+        name="date_of_birth"
+        required
+        class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500"
+      />
+    </div>
+
+    <div>
+      <label class="block text-gray-700 font-medium mb-1">Gender</label>
+      <select
+        name="gender"
+        class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500"
+      >
+        <option value="">Prefer not to say</option>
+        <option>Male</option>
+        <option>Female</option>
+      </select>
+    </div>
+
+    <div>
+      <label class="block text-gray-700 font-medium mb-1">Address</label>
+      <textarea
+        name="address"
+        rows="3"
+        class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500 resize-none"
+        placeholder="Optional"
+      ></textarea>
+    </div>
+
+    <div class="text-center">
+      <button
+        type="submit"
+        class="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg font-semibold transition"
+      >
+        Add Donor
+      </button>
+    </div>
+  </form>
+</div>
+{% endblock %}

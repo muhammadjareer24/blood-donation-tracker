@@ -1,0 +1,98 @@
+{% extends "base.html" %} {% block title %}Add Donation - Blood Donation
+Tracker{% endblock %} {% block content %}
+<div class="max-w-2xl mx-auto bg-white p-8 rounded-lg shadow-md">
+  <h1 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+    <i class="fas fa-hand-holding-medical text-red-600 mr-2"></i> Record New
+    Donation
+  </h1>
+
+  <form
+    action="{{ url_for('add_donation') }}"
+    method="POST"
+    class="space-y-5"
+  >
+    <div>
+      <label class="block text-gray-700 font-medium mb-1 required">Donor</label>
+      <select
+        name="donor_id"
+        required
+        class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500"
+      >
+        <option value="">Select donor</option>
+        {% for donor in donors %}
+        <option value="{{ donor['donor_id'] }}">
+          {{ donor['full_name'] }} - {{ donor['blood_group'] }}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div>
+      <label class="block text-gray-700 font-medium mb-1 required">Date</label>
+      <input
+        type="date"
+        name="donation_date"
+        required
+        class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500"
+      />
+    </div>
+
+    <div>
+      <label class="block text-gray-700 font-medium mb-1 required"
+        >Blood Units</label
+      >
+      <input
+        type="number"
+        placeholder="1"
+        name="blood_units"
+        min="1"
+        required
+        class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500"
+      />
+    </div>
+
+    <div>
+      <label class="block text-gray-700 font-medium mb-1"
+        >Hemoglobin Level</label
+      >
+      <input
+        type="text"
+        name="hemoglobin_level"
+        placeholder="e.g. 13.5"
+        class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500"
+      />
+    </div>
+
+    <div>
+      <label class="block text-gray-700 font-medium mb-1"
+        >Donation Center</label
+      >
+      <input
+        type="text"
+        name="donation_center"
+        placeholder="e.g. Liaquat National Hospital"
+        class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500"
+      />
+    </div>
+
+    <div>
+      <label class="block text-gray-700 font-medium mb-1">Notes</label>
+      <textarea
+        name="notes"
+        rows="3"
+        placeholder="Optional notes about the donation"
+        class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500"
+      ></textarea>
+    </div>
+
+    <div class="text-center">
+      <button
+        type="submit"
+        class="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg font-semibold transition"
+      >
+        Add Donation
+      </button>
+    </div>
+  </form>
+</div>
+{% endblock %}

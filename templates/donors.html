@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block title %}Donors - Blood Donation Tracker{% endblock %}
+
+{% block content %}
+<div class="mb-8 flex flex-col md:flex-row md:items-center md:justify-between">
+    <div>
+        <h1 class="text-3xl font-bold text-gray-800 mb-2">
+            <i class="fas fa-users text-red-600"></i> Registered Donors
+        </h1>
+        <p class="text-gray-600">Manage and view all registered blood donors</p>
+    </div>
+    <a href="{{ url_for('add_donor') }}" class="mt-4 md:mt-0 bg-red-600 hover:bg-red-700 text-white font-semibold px-6 py-3 rounded-lg shadow-md transition inline-block text-center">
+        <i class="fas fa-user-plus mr-2"></i> Register New Donor
+    </a>
+</div>
+
+<!-- Search and Filter -->
+<div class="bg-white rounded-lg shadow-md p-6 mb-6">
+    <form method="GET" action="{{ url_for('donors') }}" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Search by Name</label>
+            <input type="text" name="search" value="{{ search_query }}" placeholder="Enter donor name..." class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent">
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Filter by Blood Group</label>
+            <select name="blood_group" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent">
+                <option value="">All Blood Groups</option>
+                {% for group in ['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-'] %}
+                <option value="{{ group }}" {% if blood_group_filter == group %}selected{% endif %}>{{ group }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="flex items-end space-x-2">
+            <button type="submit" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-semibold px-6 py-2 rounded-lg transition">
+                <i class="fas fa-search mr-2"></i> Search
+            </button>
+            <a href="{{ url_for('donors') }}" class="bg-gray-300 hover:bg-gray-400 text-gray-700 font-semibold px-6 py-2 rounded-lg transition">
+                <i class="fas fa-redo"></i>
+            </a>
+        </div>
+    </form>
+</div>
+
+<!-- Donors Table -->
+<div class="bg-white rounded-lg shadow-md overflow-hidden">
+    {% if donors %}
+    <div class="overflow-x-auto">
+        <table class="w-full">
+            <thead class="bg-gray-50 border-b border-gray-200">
+                <tr>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Blood Group</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Age</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Phone</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Eligibility</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+                {% for donor in donors %}
+                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                        #{{ donor.donor_id }}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm font-medium text-gray-900">{{ donor.full_name }}</div>
+                        <div class="text-sm text-gray-500">{{ donor.gender }}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="px-3 py-1 inline-flex text-xs leading-5 font-bold rounded-full bg-red-100 text-red-800">
+                            {{ donor.blood_group }}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                        {{ donor.age }} years
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                        {{ donor.phone }}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        {{ donor.email }}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        {% if donor.eligible %}
+                        <span class="px-3 py-1 inline-flex items-center text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                            <i class="fas fa-check-circle mr-1"></i> Eligible
+                        </span>
+                        {% else %}
+                        <span class="px-3 py-1 inline-flex items-center text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">
+                            <i class="fas fa-times-circle mr-1"></i> Not Eligible
+                        </span>
+                        {% endif %}
+                        <div class="text-xs text-gray-500 mt-1">
+                            {% if donor.days_since_last %}
+                            {{ donor.days_since_last }} days since last
+                            {% else %}
+                            No donations yet
+                            {% endif %}
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                        <form method="POST" action="{{ url_for('delete_donor', donor_id=donor.donor_id) }}" class="inline" onsubmit="return confirm('Are you sure you want to delete this donor? All donation records will also be deleted.');">
+                            <button type="submit" class="text-red-600 hover:text-red-900">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="text-center py-12">
+        <i class="fas fa-users text-gray-300 text-6xl mb-4"></i>
+        <p class="text-gray-500 text-lg">No donors found</p>
+        <a href="{{ url_for('add_donor') }}" class="mt-4 inline-block bg-red-600 hover:bg-red-700 text-white font-semibold px-6 py-2 rounded-lg transition">
+            Register First Donor
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

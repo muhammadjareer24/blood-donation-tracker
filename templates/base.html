@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>{% block title %}Blood Donation Tracker{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      .required::after {
+        content: ' *';
+        color: #e11d48;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 relative min-h-screen pb-40">
+    <!-- Navigation -->
+    <nav class="bg-red-600 text-white shadow-lg">
+      <div class="container mx-auto px-4">
+        <div class="flex items-center justify-between py-4">
+          <div
+            class="flex items-center space-x-3 hover:text-red-200 transition duration-200"
+          >
+            <i class="fas fa-heartbeat text-2xl"></i>
+            <span class="text-xl font-bold">Blood Donation Tracker</span>
+          </div>
+          <div class="hidden md:flex space-x-6">
+            <a
+              href="{{ url_for('index') }}"
+              class="hover:text-red-200 transition"
+            >
+              <i class="fas fa-home mr-1"></i> Dashboard
+            </a>
+            <a
+              href="{{ url_for('donors') }}"
+              class="hover:text-red-200 transition"
+            >
+              <i class="fas fa-users mr-1"></i> Donors
+            </a>
+            <a
+              href="{{ url_for('donations') }}"
+              class="hover:text-red-200 transition"
+            >
+              <i class="fas fa-hand-holding-medical mr-1"></i> Donations
+            </a>
+            <a
+              href="{{ url_for('eligibility') }}"
+              class="hover:text-red-200 transition"
+            >
+              <i class="fas fa-check-circle mr-1"></i> Eligibility
+            </a>
+          </div>
+          <button
+            id="mobile-menu-btn"
+            class="md:hidden"
+          >
+            <i class="fas fa-bars text-2xl"></i>
+          </button>
+        </div>
+      </div>
+      <!-- Mobile Menu -->
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden bg-red-700 pb-4"
+      >
+        <a
+          href="{{ url_for('index') }}"
+          class="block px-4 py-2 hover:bg-red-800"
+        >
+          <i class="fas fa-home mr-2"></i> Dashboard
+        </a>
+        <a
+          href="{{ url_for('donors') }}"
+          class="block px-4 py-2 hover:bg-red-800"
+        >
+          <i class="fas fa-users mr-2"></i> Donors
+        </a>
+        <a
+          href="{{ url_for('donations') }}"
+          class="block px-4 py-2 hover:bg-red-800"
+        >
+          <i class="fas fa-hand-holding-medical mr-2"></i> Donations
+        </a>
+        <a
+          href="{{ url_for('eligibility') }}"
+          class="block px-4 py-2 hover:bg-red-800"
+        >
+          <i class="fas fa-check-circle mr-2"></i> Eligibility
+        </a>
+      </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %} {% if
+    messages %}
+    <div class="container mx-auto px-4 mt-4">
+      {% for category, message in messages %}
+      <div
+        class="{% if category == 'success' %}bg-green-100 border-green-400 text-green-700{% else %}bg-red-100 border-red-400 text-red-700{% endif %} border px-4 py-3 rounded relative mb-4"
+        role="alert"
+      >
+        <span class="block sm:inline">{{ message }}</span>
+        <button
+          class="absolute top-0 bottom-0 right-0 px-4 py-3"
+          onclick="this.parentElement.style.display='none'"
+        >
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %} {% endwith %}
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+      {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-6 mt-12 absolute bottom-0 w-full">
+      <div class="container mx-auto px-4 text-center">
+        <p>&copy; <span id="year"></span> - Blood Donation Tracker</p>
+        <script>
+          document.getElementById('year').textContent = new Date().getFullYear()
+        </script>
+
+        <p class="text-sm text-gray-400 mt-2">
+          Team: Muhammad Jareer, Muhammad Anas, Muhammad Wasiq, Shoaib Jamali
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile menu toggle
+      document
+        .getElementById('mobile-menu-btn')
+        .addEventListener('click', function () {
+          const menu = document.getElementById('mobile-menu')
+          menu.classList.toggle('hidden')
+        })
+
+      // Auto-hide flash messages after 5 seconds
+      setTimeout(function () {
+        const alerts = document.querySelectorAll('[role="alert"]')
+        alerts.forEach((alert) => {
+          alert.style.display = 'none'
+        })
+      }, 5000)
+    </script>
+  </body>
+</html>
