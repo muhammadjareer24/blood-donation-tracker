@@ -243,7 +243,7 @@ def eligibility():
         next_date = get_next_eligible_date(donor['donor_id'])
         
         donor_dict['eligible'] = eligible
-        donor_dict['days_since_last'] = days if days else 'N/A'
+        donor_dict['days_since_last'] = days if days is not None else 'N/A'
         donor_dict['eligibility_message'] = message
         donor_dict['next_eligible_date'] = next_date if next_date else 'Eligible now'
         eligibility_data.append(donor_dict)
